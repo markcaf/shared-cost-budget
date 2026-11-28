@@ -29,16 +29,17 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('btn-save').addEventListener('click', saveToHistory);
     document.getElementById('btn-set-default').addEventListener('click', saveAsDefault);
     document.getElementById('btn-reset-default').addEventListener('click', () => {
-        if(confirm("Vuoi azzerare tutto e cancellare il default?")) {
+        if (confirm("Vuoi azzerare tutto e cancellare il default?")) {
             localStorage.removeItem('budgetDefaultConfigV2');
             location.reload();
         }
     });
     document.getElementById('btn-print').addEventListener('click', () => window.print());
     document.getElementById('btn-clear-history').addEventListener('click', () => {
-        if(confirm("Svuotare tutto lo storico?")) {
+        if (confirm("Svuotare tutto lo storico?")) {
             localStorage.removeItem('budgetHistoryV2');
             renderHistory();
+            showToast("Storico svuotato", "success");
         }
     });
 
@@ -46,9 +47,25 @@ document.addEventListener('DOMContentLoaded', () => {
     renderHistory();
 });
 
+function showToast(message, type = 'info') {
+    const container = document.getElementById('toast-container');
+    if (!container) return alert(message);
+
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerText = message;
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.2s ease';
+        setTimeout(() => toast.remove(), 220);
+    }, 2800);
+}
+
 function setupInputListeners() {
     document.querySelectorAll('.sidebar input, .sidebar select').forEach(input => {
-        // Evita duplicazioni di event listener
         input.removeEventListener('input', calculateLiveReport);
         input.addEventListener('input', calculateLiveReport);
     });
@@ -66,7 +83,14 @@ function updateNames() {
 // GESTIONE SPESE DINAMICHE
 // ================================
 function getFreqLabel(freq) {
-    const labels = { 1: "Mensile", 2: "Bimestrale", 3: "Trimestrale", 4: "Quadrimestrale", 6: "Semestrale", 12: "Annuale" };
+    const labels = {
+        1: "Mensile",
+        2: "Bimestrale",
+        3: "Trimestrale",
+        4: "Quadrimestrale",
+        6: "Semestrale",
+        12: "Annuale"
+    };
     return labels[freq] || "Mensile";
 }
 
@@ -76,7 +100,7 @@ function addUtilityField(name = "", amount = 0, freq = 1) {
     div.className = 'dynamic-row utility-row';
     
     div.innerHTML = `
-        <input type="text" class="ut-name" placeholder="Nome Spesa" value="${name}">
+        <input type="text" class="ut-name" placeholder="Nome Spesa (es. Luce, Fibra)" value="${name}">
         <input type="number" class="ut-amount" placeholder="€" value="${amount}" step="0.01">
         <select class="ut-freq">
             <option value="1" ${freq == 1 ? 'selected' : ''}>Mensile</option>
@@ -86,10 +110,10 @@ function addUtilityField(name = "", amount = 0, freq = 1) {
             <option value="6" ${freq == 6 ? 'selected' : ''}>Semestrale</option>
             <option value="12" ${freq == 12 ? 'selected' : ''}>Annuale</option>
         </select>
-        <button type="button" class="btn-remove-row" title="Rimuovi" onclick="this.parentElement.remove(); calculateLiveReport();">✖</button>
+        <button type="button" class="btn-remove-row" title="Rimuovi" onclick="this.parentElement.remove(); calculateLiveReport();">✕</button>
     `;
     container.appendChild(div);
-    setupInputListeners(); // Riapplica i listener ai nuovi campi
+    setupInputListeners();
 }
 
 // ================================
@@ -166,15 +190,26 @@ function calculateLiveReport(referenceDateString = null) {
     // ================================
     // AGGIORNAMENTO DOM (REPORT)
     // ================================
-    document.getElementById('perc-1').innerText = (perc1 * 100).toFixed(1) + '%';
-    document.getElementById('perc-2').innerText = (perc2 * 100).toFixed(1) + '%';
+    const p1Pct = (perc1 * 100).toFixed(1);
+    const p2Pct = (perc2 * 100).toFixed(1);
+
+    document.getElementById('perc-1').innerText = p1Pct + '%';
+    document.getElementById('perc-2').innerText = p2Pct + '%';
+
+    const splitBar1 = document.getElementById('split-bar-1');
+    const splitBar2 = document.getElementById('split-bar-2');
+    if (splitBar1 && splitBar2) {
+        splitBar1.style.width = `${Math.max(0, Math.min(100, perc1 * 100))}%`;
+        splitBar2.style.width = `${Math.max(0, Math.min(100, perc2 * 100))}%`;
+    }
+
     document.getElementById('tot-rent').innerText = '€' + rentMonthly.toFixed(2);
     document.getElementById('tot-utilities').innerText = '€' + totalUtilitiesMonthly.toFixed(2);
 
     // Costruzione Tabella Dinamica
     let tableHtml = `
         <tr>
-            <td>${rentName} <small>(${getFreqLabel(rentFreq)})</small></td>
+            <td><strong>${rentName}</strong> <small>(${getFreqLabel(rentFreq)})</small></td>
             <td>€${rentMonthly.toFixed(2)}</td>
             <td>Pro-quota sui redditi</td>
         </tr>
@@ -222,9 +257,9 @@ function calculateLiveReport(referenceDateString = null) {
     document.getElementById('ops-quota-2').innerText = '€' + final2.toFixed(0);
 
     let baseDate = new Date();
-    if(referenceDateString) {
+    if (referenceDateString) {
         const parts = referenceDateString.split(' - ')[0].split('/');
-        if(parts.length === 3) baseDate = new Date(parts[2], parts[1] - 1, parts[0]);
+        if (parts.length === 3) baseDate = new Date(parts[2], parts[1] - 1, parts[0]);
     }
 
     document.getElementById('ops-check-mensile').innerText = "di " + baseDate.toLocaleString('it-IT', { month: 'long' });
@@ -300,12 +335,15 @@ function loadConfig(config) {
 
 function saveAsDefault() {
     localStorage.setItem('budgetDefaultConfigV2', JSON.stringify(getConfigObject()));
-    alert("Configurazione salvata come Default!");
+    showToast("Configurazione salvata come Default!", "success");
 }
 
 function saveToHistory() {
     const note = document.getElementById('history-note').value.trim();
-    if (!note) return alert("Inserisci una nota per salvare lo storico.");
+    if (!note) {
+        document.getElementById('history-note').focus();
+        return showToast("Inserisci una nota per salvare nello storico.", "error");
+    }
 
     const now = new Date();
     const config = getConfigObject();
@@ -323,6 +361,7 @@ function saveToHistory() {
     
     document.getElementById('history-note').value = '';
     renderHistory();
+    showToast("Configurazione salvata nello storico", "success");
 }
 
 window.restoreHistoryItem = function(id) {
@@ -334,6 +373,7 @@ window.restoreHistoryItem = function(id) {
     document.getElementById('report-date').innerText = item.date.split(' - ')[0] + " (Ripristinato)";
     calculateLiveReport(item.date); 
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast(`Ripristinato: ${item.note}`, "info");
 }
 
 function renderHistory() {
@@ -341,7 +381,7 @@ function renderHistory() {
     const container = document.getElementById('history-list');
     
     if (history.length === 0) {
-        container.innerHTML = "<p style='color: #7f8c8d; font-size: 0.95rem; text-align:center;'>Nessun salvataggio presente.</p>";
+        container.innerHTML = "<p style='color: var(--text-muted); font-size: 0.9rem; text-align:center; padding: 16px 0;'>Nessun salvataggio presente nello storico.</p>";
         return;
     }
 
@@ -349,15 +389,18 @@ function renderHistory() {
         <div class="history-item" onclick="restoreHistoryItem(${item.id})">
             <div class="history-item-content">
                 <div>
-                    <strong style="color:var(--text-main)">🔄 ${item.note}</strong>
-                    <small style="color:#7f8c8d; display:block">${item.date}</small>
+                    <strong style="color:var(--primary); font-size: 0.95rem;">${item.note}</strong>
+                    <small style="color:var(--text-muted); display:block; margin-top: 2px;">${item.date}</small>
                 </div>
-                <div style="text-align: right;">
-                    <span style="font-weight:bold; color:var(--primary)">${item.config.name1[0]}: €${item.config.final1} | ${item.config.name2[0]}: €${item.config.final2}</span>
-                    <br><small style="color:#7f8c8d">Tot: €${item.config.finalTotal}</small>
+                <div style="text-align: right;" class="tabular">
+                    <span style="font-weight:700; color:var(--primary); font-size: 0.9rem;">
+                        <span style="color:var(--p1-color)">${item.config.name1[0]}: €${item.config.final1}</span> · 
+                        <span style="color:var(--p2-color)">${item.config.name2[0]}: €${item.config.final2}</span>
+                    </span>
+                    <small style="color:var(--text-muted); display:block;">Totale conto: €${item.config.finalTotal}</small>
                 </div>
             </div>
-            <button type="button" class="btn-delete" onclick="event.stopPropagation(); if(confirm('Eliminare?')){ let h = JSON.parse(localStorage.getItem('budgetHistoryV2')); h = h.filter(i => i.id !== ${item.id}); localStorage.setItem('budgetHistoryV2', JSON.stringify(h)); renderHistory(); }">✖</button>
+            <button type="button" class="btn-delete" title="Elimina" onclick="event.stopPropagation(); if(confirm('Eliminare questo salvataggio?')){ let h = JSON.parse(localStorage.getItem('budgetHistoryV2')); h = h.filter(i => i.id !== ${item.id}); localStorage.setItem('budgetHistoryV2', JSON.stringify(h)); renderHistory(); }">✕</button>
         </div>
     `).join('');
 }

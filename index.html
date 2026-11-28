@@ -4,47 +4,85 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestione Budget Familiare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div id="toast-container" class="toast-container no-print" aria-live="polite"></div>
+
     <div class="dashboard">
         <!-- BARRA LATERALE: CONFIGURAZIONE -->
         <aside class="sidebar no-print">
             <div class="sidebar-header">
-                <h2>⚙️ Configurazione</h2>
+                <div class="brand-badge">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+                        <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2>Configurazione Budget</h2>
+                    <p class="sidebar-subtitle">Parametri e divisione spese</p>
+                </div>
             </div>
 
             <!-- NOMI E REDDITI -->
             <div class="input-section">
-                <h3>Nomi & Redditi</h3>
+                <h3>
+                    <span class="section-title-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Nomi & Redditi
+                    </span>
+                </h3>
                 <div class="form-group flex-row">
-                    <input type="text" id="name1" value="Utente 1" placeholder="Nome 1">
-                    <input type="text" id="name2" value="Utente 2" placeholder="Nome 2">
+                    <div class="input-with-dot dot-p1">
+                        <input type="text" id="name1" value="Utente 1" placeholder="Nome 1">
+                    </div>
+                    <div class="input-with-dot dot-p2">
+                        <input type="text" id="name2" value="Utente 2" placeholder="Nome 2">
+                    </div>
                 </div>
-                <div class="form-group mt-10">
-                    <label>Stipendio Netto <span class="name1-display">Utente 1</span> (€)</label>
-                    <input type="number" id="income1" value="0" step="0.01">
+                <div class="form-group mt-12">
+                    <label for="income1">Stipendio Netto <span class="name1-display badge-inline p1">Utente 1</span> (€)</label>
+                    <div class="input-prefix-wrap">
+                        <span class="input-symbol">€</span>
+                        <input type="number" id="income1" value="0" step="0.01">
+                    </div>
                 </div>
                 <div class="form-group">
-                    <label>Stipendio Netto <span class="name2-display">Utente 2</span> (€)</label>
-                    <input type="number" id="income2" value="0" step="0.01">
+                    <label for="income2">Stipendio Netto <span class="name2-display badge-inline p2">Utente 2</span> (€)</label>
+                    <div class="input-prefix-wrap">
+                        <span class="input-symbol">€</span>
+                        <input type="number" id="income2" value="0" step="0.01">
+                    </div>
                 </div>
                 
-                <label class="checkbox-group mt-10">
-                    <input type="checkbox" id="manual-rent-toggle"> Forza % Affitto Manuale
+                <label class="checkbox-group mt-12">
+                    <input type="checkbox" id="manual-rent-toggle" class="toggle-switch">
+                    <span>Forza % Affitto Manuale</span>
                 </label>
-                <div class="form-group" id="manual-rent-container" style="display: none;">
-                    <label>% Affitto a carico di <span class="name1-display">Utente 1</span></label>
-                    <input type="number" id="rent-perc-1" value="50" min="0" max="100" step="1">
+                <div class="form-group conditional-box" id="manual-rent-container" style="display: none;">
+                    <label for="rent-perc-1">% Affitto a carico di <span class="name1-display">Utente 1</span></label>
+                    <div class="input-prefix-wrap">
+                        <span class="input-symbol">%</span>
+                        <input type="number" id="rent-perc-1" value="50" min="0" max="100" step="1">
+                    </div>
                 </div>
             </div>
 
             <!-- AFFITTO PRINCIPALE -->
             <div class="input-section">
-                <h3>Spesa Pro-Quota (Affitto/Mutuo)</h3>
-                <div class="form-group dynamic-row">
+                <h3>
+                    <span class="section-title-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        Spesa Pro-Quota (Affitto/Mutuo)
+                    </span>
+                </h3>
+                <div class="form-group dynamic-row mb-0">
                     <input type="text" id="exp-rent-name" value="Affitto Casa" placeholder="Nome spesa">
-                    <input type="number" id="exp-rent-amount" value="0" step="0.01" placeholder="Importo">
+                    <input type="number" id="exp-rent-amount" value="0" step="0.01" placeholder="Importo €">
                     <select id="exp-rent-freq">
                         <option value="1">Mensile</option>
                         <option value="2">Bimestrale</option>
@@ -58,45 +96,73 @@
 
             <!-- UTENZE DINAMICHE -->
             <div class="input-section">
-                <h3>Spese Comuni (Divise 50/50)</h3>
+                <h3>
+                    <span class="section-title-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        Spese Comuni (50/50)
+                    </span>
+                </h3>
                 <div id="utilities-container">
                     <!-- I campi vengono iniettati via JS -->
                 </div>
-                <button type="button" id="btn-add-utility" class="btn btn-secondary btn-sm mt-10">+ Aggiungi Spesa</button>
+                <button type="button" id="btn-add-utility" class="btn btn-outline-accent btn-sm mt-10">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Aggiungi Spesa
+                </button>
             </div>
 
             <!-- EXTRA E QUOTE -->
             <div class="input-section">
-                <h3>Spesa Alimentare e Quote</h3>
+                <h3>
+                    <span class="section-title-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                        Spesa Alimentare e Quote
+                    </span>
+                </h3>
                 <div class="form-group">
-                    <label>Buoni Pasto/Ticket <span class="name1-display">Utente 1</span> (€/mese)</label>
-                    <input type="number" id="vouchers" value="0" step="0.01">
+                    <label for="vouchers">Buoni Pasto/Ticket <span class="name1-display">Utente 1</span> (€/mese)</label>
+                    <div class="input-prefix-wrap">
+                        <span class="input-symbol">€</span>
+                        <input type="number" id="vouchers" value="0" step="0.01">
+                    </div>
                 </div>
                 <div class="form-group">
-                    <label>Fondo Extra Spesa (A testa) (€)</label>
-                    <input type="number" id="extra-fund" value="0" step="0.01">
+                    <label for="extra-fund">Fondo Extra Spesa (A testa) (€)</label>
+                    <div class="input-prefix-wrap">
+                        <span class="input-symbol">€</span>
+                        <input type="number" id="extra-fund" value="0" step="0.01">
+                    </div>
                 </div>
 
-                <label class="checkbox-group mt-10">
-                    <input type="checkbox" id="manual-quota-toggle"> Forza Quota Fissa <span class="name1-display">Utente 1</span> (€)
+                <label class="checkbox-group mt-12">
+                    <input type="checkbox" id="manual-quota-toggle" class="toggle-switch">
+                    <span>Forza Quota Fissa <span class="name1-display">Utente 1</span> (€)</span>
                 </label>
-                <div class="form-group" id="manual-quota-container" style="display: none;">
-                    <label>Quota desiderata <span class="name1-display">Utente 1</span> (€)</label>
-                    <input type="number" id="forced-quota-1" value="0" step="1">
+                <div class="form-group conditional-box" id="manual-quota-container" style="display: none;">
+                    <label for="forced-quota-1">Quota desiderata <span class="name1-display">Utente 1</span> (€)</label>
+                    <div class="input-prefix-wrap">
+                        <span class="input-symbol">€</span>
+                        <input type="number" id="forced-quota-1" value="0" step="1">
+                    </div>
                 </div>
             </div>
 
             <!-- AGGIUSTAMENTI -->
-            <div class="input-section" style="background: #e8f4fd; border-color: #bce0fd;">
-                <h3>Aggiustamenti Finali (+ / -)</h3>
-                <p style="font-size: 0.8rem; color: #7f8c8d; margin-bottom: 10px;">Somma/sottrai per arrotondare.</p>
-                <div class="form-group flex-row">
+            <div class="input-section adjustment-section">
+                <h3>
+                    <span class="section-title-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+                        Aggiustamenti Finali (+ / -)
+                    </span>
+                </h3>
+                <p class="section-hint">Somma o sottrai un importo per arrotondare le quote.</p>
+                <div class="form-group flex-row mb-0">
                     <div>
-                        <label><span class="name1-display">Utente 1</span> (€)</label>
+                        <label for="adj-1"><span class="name1-display">Utente 1</span> (€)</label>
                         <input type="number" id="adj-1" value="0" step="1">
                     </div>
                     <div>
-                        <label><span class="name2-display">Utente 2</span> (€)</label>
+                        <label for="adj-2"><span class="name2-display">Utente 2</span> (€)</label>
                         <input type="number" id="adj-2" value="0" step="1">
                     </div>
                 </div>
@@ -104,10 +170,24 @@
 
             <div class="action-section">
                 <input type="text" id="history-note" placeholder="Nota storico (es. Configurazione Base)">
-                <button type="button" id="btn-save" class="btn btn-primary">💾 Salva nello Storico</button>
-                <button type="button" id="btn-set-default" class="btn btn-success">⭐ Imposta come Default</button>
-                <button type="button" id="btn-reset-default" class="btn btn-reset">🔄 Azzera tutto</button>
-                <button type="button" id="btn-print" class="btn btn-secondary" style="margin-top: 10px;">🖨️ Scarica PDF</button>
+                <button type="button" id="btn-save" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                    Salva nello Storico
+                </button>
+                <div class="action-row-split">
+                    <button type="button" id="btn-set-default" class="btn btn-success">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        Default
+                    </button>
+                    <button type="button" id="btn-print" class="btn btn-secondary">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                        Scarica PDF
+                    </button>
+                </div>
+                <button type="button" id="btn-reset-default" class="btn btn-ghost-danger">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    Azzera tutto e ripristina
+                </button>
             </div>
         </aside>
 
@@ -116,95 +196,155 @@
             
             <div id="report-area" class="report-card">
                 <div class="report-header">
+                    <div class="report-doc-tag">ACCORDO OPERATIVO CONDIVISO</div>
                     <h1>Report Gestione Budget & Divisione Spese</h1>
-                    <p class="subtitle">Accordo operativo (Data elaborazione: <span id="report-date"></span>)</p>
+                    <p class="subtitle">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        Data elaborazione: <strong id="report-date"></strong>
+                    </p>
                 </div>
 
                 <div class="intro-explanation-box">
+                    <div class="intro-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    </div>
                     <p>Questo applicativo si presenta come una soluzione veloce e moderna per gestire la parte economica di coppia in modo semplice e sereno. Il modello adotta la strategia più equa e sostenibile: le spese importanti (come affitto, mutuo o simili) vengono conteggiate in proporzione al reddito di ciascuno, mentre le spese comuni di gestione quotidiana (luce, gas, internet ecc.) vengono divise equamente al 50/50.</p>
                 </div>
 
                 <div class="report-grid">
-                    <div class="box">
-                        <h3>Proporzione Redditi / Pro-Quota</h3>
-                        <p><span class="name1-display">Utente 1</span>: <strong id="perc-1">0%</strong></p>
-                        <p><span class="name2-display">Utente 2</span>: <strong id="perc-2">0%</strong></p>
+                    <div class="box kpi-box">
+                        <div class="kpi-header">
+                            <h3>Proporzione Redditi / Pro-Quota</h3>
+                            <span class="kpi-pill">Equità</span>
+                        </div>
+                        <div class="kpi-values-row">
+                            <div class="kpi-stat">
+                                <span class="kpi-label"><i class="dot p1"></i><span class="name1-display">Utente 1</span></span>
+                                <strong id="perc-1" class="kpi-number p1-text">0%</strong>
+                            </div>
+                            <div class="kpi-stat align-right">
+                                <span class="kpi-label"><i class="dot p2"></i><span class="name2-display">Utente 2</span></span>
+                                <strong id="perc-2" class="kpi-number p2-text">0%</strong>
+                            </div>
+                        </div>
+                        <div class="ratio-bar-track" aria-hidden="true">
+                            <div id="split-bar-1" class="ratio-bar-fill p1-bg" style="width: 50%"></div>
+                            <div id="split-bar-2" class="ratio-bar-fill p2-bg" style="width: 50%"></div>
+                        </div>
                     </div>
-                    <div class="box">
-                        <h3>Costi Mensili Comuni Reali</h3>
-                        <p>Affitto/Mutuo: <strong id="tot-rent">€0</strong></p>
-                        <p>Totale Altre Spese: <strong id="tot-utilities">€0</strong></p>
+
+                    <div class="box kpi-box">
+                        <div class="kpi-header">
+                            <h3>Costi Mensili Comuni Reali</h3>
+                            <span class="kpi-pill neutral">Incidenza</span>
+                        </div>
+                        <div class="kpi-cost-list">
+                            <div class="kpi-cost-item">
+                                <span>Affitto / Mutuo</span>
+                                <strong id="tot-rent" class="tabular">€0</strong>
+                            </div>
+                            <div class="kpi-cost-item">
+                                <span>Totale Altre Spese (50/50)</span>
+                                <strong id="tot-utilities" class="tabular">€0</strong>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <table class="report-table">
-                    <thead>
-                        <tr>
-                            <th>Categoria Spesa</th>
-                            <th>Incidenza Mensile Reale</th>
-                            <th>Metodo di Copertura</th>
-                        </tr>
-                    </thead>
-                    <tbody id="report-table-body">
-                        <!-- Iniettato via JS -->
-                    </tbody>
-                </table>
+                <div class="table-responsive-wrapper">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Categoria Spesa</th>
+                                <th>Incidenza Mensile Reale</th>
+                                <th>Metodo di Copertura</th>
+                            </tr>
+                        </thead>
+                        <tbody id="report-table-body">
+                            <!-- Iniettato via JS -->
+                        </tbody>
+                    </table>
+                </div>
 
                 <div class="final-summary">
-                    <h2>Riepilogo Bonifici Mensili (1° del Mese)</h2>
+                    <div class="final-summary-header">
+                        <span class="summary-eyebrow">PIANO VERSAMENTI</span>
+                        <h2>Riepilogo Bonifici Mensili (1° del Mese)</h2>
+                    </div>
                     <div class="summary-flex">
                         <div class="quota-box marco">
-                            <span class="name1-display">Utente 1</span>
-                            <h2 id="final-1">€0</h2>
+                            <div class="quota-user-tag p1">
+                                <span class="dot p1"></span>
+                                <span class="name1-display">Utente 1</span>
+                            </div>
+                            <h2 id="final-1" class="tabular">€0</h2>
+                            <span class="quota-sub">Bonifico mensile</span>
                         </div>
                         <div class="quota-box giuliana">
-                            <span class="name2-display">Utente 2</span>
-                            <h2 id="final-2">€0</h2>
+                            <div class="quota-user-tag p2">
+                                <span class="dot p2"></span>
+                                <span class="name2-display">Utente 2</span>
+                            </div>
+                            <h2 id="final-2" class="tabular">€0</h2>
+                            <span class="quota-sub">Bonifico mensile</span>
                         </div>
                     </div>
                     <div class="total-account">
-                        <p>Totale sul Conto Cointestato: <strong id="final-total">€0</strong></p>
+                        <div class="total-pill">
+                            <span>Totale sul Conto Cointestato:</span>
+                            <strong id="final-total" class="tabular">€0</strong>
+                        </div>
                         <p class="note" id="custom-quota-note">Nota: Gli importi rispecchiano i dati calcolati.</p>
                     </div>
                 </div>
 
                 <div class="shared-section">
-                    <h2>3. LOGICA DI CALCOLO E CRITERI</h2>
+                    <h2>3. Logica di Calcolo e Criteri</h2>
                     <div class="logic-grid">
                         <div class="logic-card blue">
-                            <h3>Ripartizione Affitto & Spese</h3>
+                            <div class="logic-card-header">
+                                <span class="logic-icon blue">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+                                </span>
+                                <h3>Ripartizione Affitto & Spese</h3>
+                            </div>
                             <ul>
                                 <li><strong>Spese Comuni:</strong> Divise al <strong>50/50</strong>.</li>
-                                <li><strong>Pro-Quota (<span id="logic-rent">€0</span>):</strong> Diviso in base ai redditi (<strong id="logic-perc">0% / 0%</strong>), tutelando l'equità.</li>
+                                <li><strong>Pro-Quota (<span id="logic-rent" class="tabular">€0</span>):</strong> Diviso in base ai redditi (<strong id="logic-perc" class="tabular">0% / 0%</strong>), tutelando l'equità.</li>
                             </ul>
                         </div>
                         <div class="logic-card green">
-                            <h3>Gestione Spesa & Cuscinetto</h3>
-                            <p>Aggiungendo <span id="logic-extra-fund">0€</span> a testa e unendo i <span id="logic-vouchers">0€</span> di buoni, si ottengono <strong>~<span id="logic-total-groceries">0€</span>/mese</strong> extra. I versamenti generano un <strong>avanzo di ~<span id="logic-surplus">0€</span>/mese</strong> sul conto.</p>
+                            <div class="logic-card-header">
+                                <span class="logic-icon green">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                </span>
+                                <h3>Gestione Spesa & Cuscinetto</h3>
+                            </div>
+                            <p>Aggiungendo <span id="logic-extra-fund" class="tabular">0€</span> a testa e unendo i <span id="logic-vouchers" class="tabular">0€</span> di buoni, si ottengono <strong>~<span id="logic-total-groceries" class="tabular">0€</span>/mese</strong> extra. I versamenti generano un <strong>avanzo di ~<span id="logic-surplus" class="tabular">0€</span>/mese</strong> sul conto.</p>
                         </div>
                     </div>
                 </div>
 
-                <div class="shared-section">
-                    <h2>4. OPERATIVITÀ CONDIVISA</h2>
+                <div class="shared-section mb-0">
+                    <h2>4. Operatività Condivisa</h2>
                     <div class="ops-grid">
                         <div class="ops-card">
-                            <div class="ops-badge">PASSAGGIO 1</div>
+                            <div class="ops-badge">01 · BONIFICI</div>
                             <h3>Bonifici Automatici</h3>
-                            <p>Impostare bonifico il 1° del mese (<strong id="ops-quota-1">€0</strong> <span class="name1-display"></span> / <strong id="ops-quota-2">€0</strong> <span class="name2-display"></span>).</p>
+                            <p>Impostare bonifico il 1° del mese (<strong id="ops-quota-1" class="tabular">€0</strong> <span class="name1-display"></span> / <strong id="ops-quota-2" class="tabular">€0</strong> <span class="name2-display"></span>).</p>
                         </div>
                         <div class="ops-card">
-                            <div class="ops-badge">PASSAGGIO 2</div>
+                            <div class="ops-badge">02 · SPESA</div>
                             <h3>Carta del Conto</h3>
                             <p>Usare la carta cointestata per la spesa al supermercato non coperta dai buoni.</p>
                         </div>
                         <div class="ops-card">
-                            <div class="ops-badge">PASSAGGIO 3</div>
+                            <div class="ops-badge">03 · VERIFICA</div>
                             <h3>Check Mensile</h3>
                             <p>Verificare a fine <strong id="ops-check-mensile">mese</strong> se le uscite sono state coperte o se serve adeguare.</p>
                         </div>
                         <div class="ops-card">
-                            <div class="ops-badge">PASSAGGIO 4</div>
+                            <div class="ops-badge">04 · SALDO</div>
                             <h3>Check Semestrale</h3>
                             <p>Verifica per <strong id="ops-check-semestrale">Data</strong> del saldo accumulato.</p>
                         </div>
@@ -215,8 +355,14 @@
             <!-- STORICO SALVATAGGI -->
             <div class="history-section no-print">
                 <div class="history-header">
-                    <h2>Storico Configurazioni</h2>
-                    <button type="button" id="btn-clear-history" class="btn btn-danger">🗑️ Svuota Storico</button>
+                    <div>
+                        <h2>Storico Configurazioni</h2>
+                        <p class="history-subtitle">Clicca su una versione salvata per ripristinarla nel report</p>
+                    </div>
+                    <button type="button" id="btn-clear-history" class="btn btn-danger-soft">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                        Svuota Storico
+                    </button>
                 </div>
                 <div id="history-list" class="history-list">
                     <!-- Iniettato via JS -->
