@@ -1,39 +1,39 @@
 # 🏠 Gestione Budget Familiare & Condivisa
 
-Un'applicazione web leggera, moderna e interamente basata su client (Vanilla HTML, CSS, JavaScript) progettata per gestire e suddividere le spese di coppia o di coabitazione in modo equo, trasparente e dinamico. L'app gira interamente nel browser e non richiede alcun database o server backend.
+Un'applicazione web moderna, reattiva e interamente client-side (Vanilla HTML, CSS, JavaScript) progettata per suddividere le spese di coppia o di coabitazione in modo equo, trasparente e immediato. Funziona al 100% nel browser senza richiedere server o database esterni.
 
 ---
 
 ## ✨ Funzionalità Principali
 
-* **Nomi Utente Personalizzabili:** I nomi dei partecipanti sono modificabili in tempo reale e si aggiornano automaticamente in tutte le sezioni del report, dei calcoli e dello storico.
-* **Redditi & Ripartizione Pro-Quota:** Calcolo automatico della percentuale di carico dell'affitto/mutuo in base ai rispettivi stipendi netti (con opzione per forzare una percentuale manuale).
-* **Affitto & Spese Dinamiche con Frequenze:**
-  * Gestione dell'affitto principale con scelta della frequenza di pagamento (Mensile, Bimestrale, Trimestrale, Quadrimestrale, Semestrale, Annuale).
-  * **Spese Comuni Aggiuntive:** Sezione dinamica in cui è possibile aggiungere o rimuovere infinite voci di spesa (es. utenze, bollette, abbonamenti), indicando per ognuna l'importo e la frequenza di incidenza reale sul mese.
-* **Arrotondamenti & Cuscinetto di Risparmio:** Calcolo automatico delle quote arrotondate a multipli di 5€ per garantire un piccolo avanzo (cuscinetto) sul conto cointestato a fine mese.
-* **Salvataggio Locale (localStorage):**
-  * **Default Personale:** Possibilità di memorizzare la configurazione corrente come predefinita per i prossimi accessi.
-  * **Storico Versioni:** Salvataggio delle configurazioni nel tempo con note descrittive ed esportazione/ripristino istantaneo di vecchi accordi.
-* **Ottimizzazione Mobile & Stampa PDF:** Design completamente *responsive* ottimizzato per smartphone e tablet, con layout a colonna singola e foglio di stile dedicato per stampare o salvare direttamente il report in PDF.
+* **Ripartizione Equa Pro-Quota & 50/50:** Calcolo automatico delle percentuali di partecipazione sull'affitto o mutuo in base agli stipendi netti reali (con opzione per forzare una percentuale manuale), mentre le utenze e spese comuni vengono suddivise al 50/50.
+* **Spese Dinamiche & Preset Rapidi:** Gestione illimitata di voci di spesa con frequenze personalizzabili (Mensile, Bimestrale, Trimestrale, Quadrimestrale, Semestrale, Annuale) e pulsanti di aggiunta rapida (`+ Luce`, `+ Gas`, `+ Internet Fibra`, `+ Condominio`, `+ Acqua`, `+ TARI`).
+* **Analisi Finanziaria & Grafico Composizione:**
+  * Grafico ad anello SVG aggiornato in tempo reale (Casa, Utenze, Cuscinetto Extra).
+  * Calcolo dell'impegno percentuale sul singolo stipendio e del reddito personale residuo.
+  * Proiezione annua dei versamenti e del cuscinetto semestrale accumulato.
+* **Arrotondamento Intelligente & Aggiustamenti:** Arrotondamento automatico delle quote a multipli di 5€ per garantire un avanzo attivo sul conto cointestato, più campi di aggiustamento fine (`+ / -`).
+* **Autosalvataggio, Storico & Backup JSON:**
+  * Salvataggio automatico della bozza in corso (`localStorage`) per non perdere mai i dati al ricaricamento della pagina.
+  * Salvataggio di una configurazione **Default** e di uno **Storico Versioni** con note descrittive.
+  * **Copia Riepilogo** formattato per WhatsApp/Telegram ed **Esporta/Importa JSON** per sincronizzare la configurazione tra dispositivi diversi.
+* **Tema Chiaro/Scuro, Mobile Sticky Bar & Esportazione PDF:** Interfaccia ottimizzata per desktop, tablet e smartphone, con barra riepilogativa fissa su mobile e foglio di stile dedicato per la stampa/PDF in formato A4.
 
 ---
 
 ## 📂 Struttura del Progetto
 
-Il progetto è suddiviso in tre file puliti e separati:
-1. **`index.html`** — L'interfaccia utente (Dashboard, Sidebar di configurazione, Report, Storico).
-2. **`style.css`** — Il foglio di stile con supporto responsive per mobile e regole di stampa.
-3. **`app.js`** — La logica di calcolo in tempo reale, la gestione del DOM e la persistenza in `localStorage`.
+1. **`index.html`** — Struttura semantica della dashboard, barra di configurazione, report analitico e storico.
+2. **`style.css`** — Design system basato su variabili CSS, supporto Dark Mode completo, layout responsive e regole `@media print`.
+3. **`app.js`** — Motore di calcolo in tempo reale, grafico SVG dinamico, sanitizzazione input e persistenza locale.
 
 ---
 
-## 🚀 Come Avviare l'App da Smartphone o PC
+## 🚀 Avvio Rapido
 
-### 1. In locale
-Basta scaricare i tre file (`index.html`, `style.css`, `app.js`) all'interno della stessa cartella e fare doppio click su `index.html` per aprirli con qualsiasi browser web (Chrome, Safari, Firefox).
+### In Locale
+Scarica ed estrai tutti i file nella stessa cartella e apri `index.html` con qualsiasi browser moderno (Chrome, Safari, Firefox, Edge).
 
-### 2. Pubblicata online con GitHub Pages (Consigliato per Smartphone)
-Per avviare l'app a portata di mano sul cellulare seguire il seguente link web:
-1. **[Markcaf - Shared Cost Budget](https://markcaf.github.io/shared-cost-budget/)**
-5. Apri quell'URL dal browser del tuo smartphone (Safari o Chrome o altro) e salvalo tra i preferiti o aggiungilo alla schermata Home come un'app nativa!
+### Su Smartphone (GitHub Pages / Web)
+1. Apri **[Markcaf - Shared Cost Budget](https://markcaf.github.io/shared-cost-budget/)** dal browser del tuo smartphone.
+2. Usa **Condividi → Aggiungi alla schermata Home** per utilizzarla come una web app nativa.
