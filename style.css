@@ -842,13 +842,14 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 12px;
 }
 
 .kpi-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 0;
     gap: 6px;
 }
 
@@ -878,24 +879,41 @@ body {
     border: 1px solid var(--border-color);
 }
 
-.kpi-values-row {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 10px;
+/* Card 1: Proporzione Redditi bilanciata */
+.kpi-quota-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
 }
 
-.kpi-stat {
+.kpi-quota-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 9px 11px;
     display: flex;
     flex-direction: column;
+    gap: 2px;
+}
+
+.kpi-quota-item.p1 {
+    border-top: 2.5px solid var(--p1-color);
+}
+
+.kpi-quota-item.p2 {
+    border-top: 2.5px solid var(--p2-color);
 }
 
 .kpi-label {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
     color: var(--text-muted);
     display: inline-flex;
     align-items: center;
     gap: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .dot {
@@ -910,13 +928,36 @@ body {
 
 .kpi-number {
     font-family: var(--font-display);
-    font-size: 1.38rem;
+    font-size: 1.32rem;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
-    margin-top: 2px;
+    line-height: 1.15;
+    margin-top: 1px;
 }
 .p1-text { color: var(--p1-color); }
 .p2-text { color: var(--p2-color); }
+
+.kpi-sub-amount {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-top: 1px;
+}
+
+.kpi-bar-section {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.kpi-bar-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
 
 .ratio-bar-track {
     height: 8px;
@@ -937,7 +978,7 @@ body {
 .kpi-cost-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
 }
 
 .kpi-cost-item {
@@ -945,41 +986,60 @@ body {
     justify-content: space-between;
     align-items: center;
     background: var(--card-bg);
-    padding: 8px 11px;
+    padding: 7px 11px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-color);
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     color: var(--text-secondary);
 }
 
 .kpi-cost-item strong {
-    font-size: 0.94rem;
+    font-size: 0.92rem;
     color: var(--primary);
 }
 
-/* DONUT CHART */
+.kpi-cost-item.total {
+    background: var(--accent-light);
+    border-color: var(--accent-border);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.kpi-cost-item.total strong {
+    color: var(--accent);
+    font-size: 0.98rem;
+}
+
+/* DONUT CHART (Card 3 bilanciata) */
 .donut-wrap {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 13px;
+    flex: 1;
+}
+
+.donut-chart-box {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
 }
 
 .donut-svg {
-    width: 68px;
-    height: 68px;
-    flex-shrink: 0;
+    width: 100%;
+    height: 100%;
     transform: rotate(-90deg);
 }
 
 .donut-ring {
     fill: transparent;
     stroke: var(--border-color);
-    stroke-width: 4.5;
+    stroke-width: 4.2;
 }
 
 .donut-segment {
     fill: transparent;
-    stroke-width: 4.5;
+    stroke-width: 4.2;
     transition: stroke-dasharray 0.35s ease, stroke-dashoffset 0.35s ease;
 }
 
@@ -987,12 +1047,41 @@ body {
 .seg-utils { stroke: var(--p2-color); }
 .seg-buffer { stroke: #f59e0b; }
 
+.donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    text-align: center;
+}
+
+.donut-center small {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    line-height: 1.1;
+}
+
+.donut-center strong {
+    font-family: var(--font-display);
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-top: 1px;
+}
+
 .donut-legend {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 7px;
     font-size: 0.78rem;
+    min-width: 0;
 }
 
 .legend-item {
@@ -1000,6 +1089,10 @@ body {
     align-items: center;
     gap: 6px;
     color: var(--text-secondary);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 6px 9px;
 }
 
 .legend-item strong {
@@ -1075,6 +1168,25 @@ body {
     font-weight: 500;
 }
 
+/* Quote individuali su righe separate per evitare a capo spezzati */
+.quota-split-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+}
+
+.quota-split-list span {
+    white-space: nowrap;
+}
+
+.quota-split-list strong {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
 .method-badge {
     display: inline-block;
     font-size: 0.75rem;
@@ -1084,6 +1196,7 @@ body {
     background: var(--surface-subtle);
     color: var(--text-secondary);
     border: 1px solid var(--border-color);
+    white-space: nowrap;
 }
 
 .method-badge.pro {
@@ -1098,10 +1211,27 @@ body {
     border-color: var(--p2-border);
 }
 
+.method-badge.total {
+    background: var(--accent-light);
+    color: var(--accent);
+    border-color: var(--accent-border);
+}
+
 .row-subtotal {
     background-color: var(--surface-subtle) !important;
     font-weight: 700;
     color: var(--primary);
+}
+
+.row-total-fixed {
+    background-color: var(--accent-light) !important;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.row-total-fixed td:nth-child(2) {
+    color: var(--accent);
+    font-weight: 800;
 }
 
 /* HERO SUMMARY BONIFICI */
@@ -1262,6 +1392,10 @@ body {
     border-radius: var(--radius-md);
     border: 1px solid var(--border-color);
     border-left-width: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
 }
 
 .logic-card.blue {
@@ -1286,6 +1420,11 @@ body {
     margin-bottom: 12px;
 }
 
+.logic-card.green .logic-card-header,
+.logic-card.warning .logic-card-header {
+    margin-bottom: 0;
+}
+
 .logic-icon {
     width: 30px;
     height: 30px;
@@ -1293,6 +1432,7 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 }
 .logic-icon.blue { background: rgba(59, 130, 246, 0.18); color: #2563eb; }
 .logic-icon.green { background: rgba(16, 185, 129, 0.18); color: #059669; }
@@ -1318,7 +1458,106 @@ body {
 }
 
 .logic-card li + li {
-    margin-top: 6px;
+    margin-top: 8px;
+}
+
+/* STATISTICHE NEL RIQUADRO BLU */
+.logic-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(59, 130, 246, 0.35);
+}
+
+.logic-stat-box {
+    background: var(--card-bg);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: var(--radius-sm);
+    padding: 8px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.logic-stat-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.logic-stat-val {
+    font-family: var(--font-display);
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.logic-stat-val small {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+/* BREAKDOWN RESIDUO CONTO & SPESA */
+.buffer-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.calc-step {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding: 3px 0;
+}
+
+.calc-step strong {
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.calc-step.highlight {
+    border-top: 1px dashed rgba(16, 185, 129, 0.45);
+    padding-top: 7px;
+    margin-top: 2px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.calc-subnote {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-top: -2px;
+    margin-bottom: 3px;
+}
+
+.calc-step.final-usable {
+    background: var(--card-bg);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: var(--radius-sm);
+    padding: 8px 11px;
+    margin-top: 4px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.calc-step.final-usable strong {
+    color: #059669;
+    font-size: 0.96rem;
+}
+
+[data-theme="dark"] .calc-step.final-usable strong {
+    color: #34d399;
 }
 
 /* OPERATIVITÀ CONDIVISA */

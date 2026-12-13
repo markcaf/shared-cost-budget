@@ -270,19 +270,27 @@
                             <h3>Proporzione Redditi</h3>
                             <span class="kpi-pill">Pro-Quota</span>
                         </div>
-                        <div class="kpi-values-row">
-                            <div class="kpi-stat">
+                        <div class="kpi-quota-grid">
+                            <div class="kpi-quota-item p1">
                                 <span class="kpi-label"><i class="dot p1"></i><span class="name1-display">Utente 1</span></span>
                                 <strong id="perc-1" class="kpi-number p1-text">0%</strong>
+                                <span id="kpi-fixed-1" class="kpi-sub-amount tabular">Fisse: €0,00</span>
                             </div>
-                            <div class="kpi-stat align-right">
+                            <div class="kpi-quota-item p2">
                                 <span class="kpi-label"><i class="dot p2"></i><span class="name2-display">Utente 2</span></span>
                                 <strong id="perc-2" class="kpi-number p2-text">0%</strong>
+                                <span id="kpi-fixed-2" class="kpi-sub-amount tabular">Fisse: €0,00</span>
                             </div>
                         </div>
-                        <div class="ratio-bar-track" aria-hidden="true">
-                            <div id="split-bar-1" class="ratio-bar-fill p1-bg" style="width: 50%"></div>
-                            <div id="split-bar-2" class="ratio-bar-fill p2-bg" style="width: 50%"></div>
+                        <div class="kpi-bar-section">
+                            <div class="kpi-bar-meta">
+                                <span>Ripartizione affitto</span>
+                                <span id="kpi-split-summary" class="tabular">50% / 50%</span>
+                            </div>
+                            <div class="ratio-bar-track" aria-hidden="true">
+                                <div id="split-bar-1" class="ratio-bar-fill p1-bg" style="width: 50%"></div>
+                                <div id="split-bar-2" class="ratio-bar-fill p2-bg" style="width: 50%"></div>
+                            </div>
                         </div>
                     </div>
 
@@ -300,6 +308,10 @@
                                 <span>Spese Comuni (50/50)</span>
                                 <strong id="tot-utilities" class="tabular">€0</strong>
                             </div>
+                            <div class="kpi-cost-item total">
+                                <span>Totale Spese Mensili</span>
+                                <strong id="tot-fixed" class="tabular">€0</strong>
+                            </div>
                         </div>
                     </div>
 
@@ -309,12 +321,18 @@
                             <span class="kpi-pill neutral">Mix</span>
                         </div>
                         <div class="donut-wrap">
-                            <svg class="donut-svg" viewBox="0 0 36 36" aria-label="Distribuzione spese mensili">
-                                <circle class="donut-ring" cx="18" cy="18" r="15.9155"></circle>
-                                <circle id="donut-seg-rent" class="donut-segment seg-rent" cx="18" cy="18" r="15.9155" stroke-dasharray="0 100" stroke-dashoffset="25"></circle>
-                                <circle id="donut-seg-utils" class="donut-segment seg-utils" cx="18" cy="18" r="15.9155" stroke-dasharray="0 100" stroke-dashoffset="25"></circle>
-                                <circle id="donut-seg-buffer" class="donut-segment seg-buffer" cx="18" cy="18" r="15.9155" stroke-dasharray="0 100" stroke-dashoffset="25"></circle>
-                            </svg>
+                            <div class="donut-chart-box">
+                                <svg class="donut-svg" viewBox="0 0 36 36" aria-label="Distribuzione spese mensili">
+                                    <circle class="donut-ring" cx="18" cy="18" r="15.9155"></circle>
+                                    <circle id="donut-seg-rent" class="donut-segment seg-rent" cx="18" cy="18" r="15.9155" stroke-dasharray="0 100" stroke-dashoffset="25"></circle>
+                                    <circle id="donut-seg-utils" class="donut-segment seg-utils" cx="18" cy="18" r="15.9155" stroke-dasharray="0 100" stroke-dashoffset="25"></circle>
+                                    <circle id="donut-seg-buffer" class="donut-segment seg-buffer" cx="18" cy="18" r="15.9155" stroke-dasharray="0 100" stroke-dashoffset="25"></circle>
+                                </svg>
+                                <div class="donut-center">
+                                    <small>Conto</small>
+                                    <strong id="donut-center-total" class="tabular">€0</strong>
+                                </div>
+                            </div>
                             <div class="donut-legend">
                                 <div class="legend-item"><span class="l-dot rent"></span><span>Casa</span><strong id="legend-rent-pct" class="tabular">0%</strong></div>
                                 <div class="legend-item"><span class="l-dot utils"></span><span>Utenze</span><strong id="legend-utils-pct" class="tabular">0%</strong></div>
@@ -384,25 +402,45 @@
                     <h2>3. Logica di Calcolo e Criteri</h2>
                     <div class="logic-grid">
                         <div class="logic-card blue">
-                            <div class="logic-card-header">
-                                <span class="logic-icon blue" aria-hidden="true">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
-                                </span>
-                                <h3>Ripartizione Affitto &amp; Spese</h3>
+                            <div class="logic-card-top">
+                                <div class="logic-card-header">
+                                    <span class="logic-icon blue" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+                                    </span>
+                                    <h3>Ripartizione Affitto &amp; Spese</h3>
+                                </div>
+                                <ul>
+                                    <li><strong>Spese Comuni (<span id="logic-utils-total" class="tabular">€0</span>):</strong> Divise equamente al <strong>50/50</strong> (<span id="logic-utils-head" class="tabular">€0</span> a testa/mese).</li>
+                                    <li><strong>Pro-Quota (<span id="logic-rent" class="tabular">€0</span>):</strong> Diviso in base ai redditi (<strong id="logic-perc" class="tabular">0% / 0%</strong>), per un totale uscite fisse di <strong id="logic-fixed-total" class="tabular">€0/mese</strong>.</li>
+                                </ul>
                             </div>
-                            <ul>
-                                <li><strong>Spese Comuni:</strong> Divise equamente al <strong>50/50</strong> (<span id="logic-utils-head" class="tabular">€0</span> a testa/mese).</li>
-                                <li><strong>Pro-Quota (<span id="logic-rent" class="tabular">€0</span>):</strong> Diviso in base ai redditi (<strong id="logic-perc" class="tabular">0% / 0%</strong>), tutelando l'equità finanziaria.</li>
-                            </ul>
+                            <div class="logic-stats-grid">
+                                <div class="logic-stat-box">
+                                    <span class="logic-stat-label">Fisse <span class="name1-display">Utente 1</span></span>
+                                    <strong id="stat-fixed-1" class="logic-stat-val tabular">€0,00<small>/mese</small></strong>
+                                </div>
+                                <div class="logic-stat-box">
+                                    <span class="logic-stat-label">Fisse <span class="name2-display">Utente 2</span></span>
+                                    <strong id="stat-fixed-2" class="logic-stat-val tabular">€0,00<small>/mese</small></strong>
+                                </div>
+                                <div class="logic-stat-box">
+                                    <span class="logic-stat-label">Peso Affitto su Fisse</span>
+                                    <strong id="stat-rent-share" class="logic-stat-val tabular">0%</strong>
+                                </div>
+                                <div class="logic-stat-box">
+                                    <span class="logic-stat-label">Costo Fisso Giornaliero</span>
+                                    <strong id="stat-daily-fixed" class="logic-stat-val tabular">€0,00<small>/gg</small></strong>
+                                </div>
+                            </div>
                         </div>
                         <div id="logic-card-buffer" class="logic-card green">
                             <div class="logic-card-header">
                                 <span class="logic-icon green" aria-hidden="true">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                                 </span>
-                                <h3>Gestione Spesa &amp; Cuscinetto</h3>
+                                <h3>Gestione Spesa &amp; Residuo Conto</h3>
                             </div>
-                            <p id="logic-buffer-text">Aggiungendo <span id="logic-extra-fund" class="tabular">0€</span> a testa e unendo i <span id="logic-vouchers" class="tabular">0€</span> di buoni, si ottengono <strong>~<span id="logic-total-groceries" class="tabular">0€</span>/mese</strong> extra. I versamenti generano un <strong>avanzo di ~<span id="logic-surplus" class="tabular">0€</span>/mese</strong> sul conto.</p>
+                            <div id="logic-buffer-text" class="buffer-breakdown"></div>
                         </div>
                     </div>
                 </div>
@@ -429,7 +467,7 @@
                         <div class="ops-card">
                             <div class="ops-badge">04 · SALDO</div>
                             <h3>Check Semestrale</h3>
-                            <p>Verifica per <strong id="ops-check-semestrale">Data</strong> del saldo accumulato (stima cuscinetto: <strong id="ops-semestral-buffer" class="tabular">€0</strong>).</p>
+                            <p>Verifica per <strong id="ops-check-semestrale">Data</strong> del saldo accumulato (residuo netto 6 mesi: <strong id="ops-semestral-buffer" class="tabular">€0</strong>).</p>
                         </div>
                     </div>
                 </div>
