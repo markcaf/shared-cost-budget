@@ -7,11 +7,12 @@ Un'applicazione web moderna, reattiva e interamente client-side (Vanilla HTML, C
 ## ✨ Funzionalità Principali
 
 * **Ripartizione Equa Pro-Quota & 50/50:** Calcolo automatico delle percentuali di partecipazione sull'affitto o mutuo in base agli stipendi netti reali (con opzione per forzare una percentuale manuale), mentre le utenze e spese comuni vengono suddivise al 50/50.
+* **Totale Spese Fisse & Calcolo Residuo Netto:** Somma automatica di **Affitto + Spese Comuni** (sia complessiva che pro-capite) e dettaglio trasparente del **residuo netto sul conto** (`Totale versato − Spese fisse`) sommato ai buoni pasto per conoscere l'esatto importo utile per spesa supermercato e spese varie.
 * **Spese Dinamiche & Preset Rapidi:** Gestione illimitata di voci di spesa con frequenze personalizzabili (Mensile, Bimestrale, Trimestrale, Quadrimestrale, Semestrale, Annuale) e pulsanti di aggiunta rapida (`+ Luce`, `+ Gas`, `+ Internet Fibra`, `+ Condominio`, `+ Acqua`, `+ TARI`).
 * **Analisi Finanziaria & Grafico Composizione:**
-  * Grafico ad anello SVG aggiornato in tempo reale (Casa, Utenze, Cuscinetto Extra).
+  * Schede KPI bilanciate con dettaglio quote fisse individuali, grafico ad anello SVG con totale al centro e legenda strutturata.
+  * Statistiche riepilogative su quota fissa individuale, incidenza dell'affitto sulle uscite fisse e costo fisso giornaliero.
   * Calcolo dell'impegno percentuale sul singolo stipendio e del reddito personale residuo.
-  * Proiezione annua dei versamenti e del cuscinetto semestrale accumulato.
 * **Arrotondamento Intelligente & Aggiustamenti:** Arrotondamento automatico delle quote a multipli di 5€ per garantire un avanzo attivo sul conto cointestato, più campi di aggiustamento fine (`+ / -`).
 * **Autosalvataggio, Storico & Backup JSON:**
   * Salvataggio automatico della bozza in corso (`localStorage`) per non perdere mai i dati al ricaricamento della pagina.

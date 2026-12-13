@@ -330,8 +330,11 @@ function calculateLiveReport(referenceDateString = null, skipAutoSave = false) {
     const rent2 = rentMonthly * perc2;
     const utilHead = totalUtilitiesMonthly / 2;
 
-    const base1 = rent1 + utilHead + extraFund;
-    const base2 = rent2 + utilHead + extraFund;
+    const fixedHead1 = rent1 + utilHead;
+    const fixedHead2 = rent2 + utilHead;
+
+    const base1 = fixedHead1 + extraFund;
+    const base2 = fixedHead2 + extraFund;
 
     let final1, final2;
     let noteText = "";
@@ -377,6 +380,14 @@ function calculateLiveReport(referenceDateString = null, skipAutoSave = false) {
     document.getElementById('perc-1').textContent = (perc1 * 100).toFixed(1) + '%';
     document.getElementById('perc-2').textContent = (perc2 * 100).toFixed(1) + '%';
 
+    const kpiFixed1 = document.getElementById('kpi-fixed-1');
+    const kpiFixed2 = document.getElementById('kpi-fixed-2');
+    if (kpiFixed1) kpiFixed1.textContent = `Fisse: ${formatEuro(fixedHead1)}`;
+    if (kpiFixed2) kpiFixed2.textContent = `Fisse: ${formatEuro(fixedHead2)}`;
+
+    const kpiSplitSummary = document.getElementById('kpi-split-summary');
+    if (kpiSplitSummary) kpiSplitSummary.textContent = `${p1PctStr}% / ${p2PctStr}%`;
+
     const splitBar1 = document.getElementById('split-bar-1');
     const splitBar2 = document.getElementById('split-bar-2');
     if (splitBar1 && splitBar2) {
@@ -386,6 +397,8 @@ function calculateLiveReport(referenceDateString = null, skipAutoSave = false) {
 
     document.getElementById('tot-rent').textContent = formatEuro(rentMonthly);
     document.getElementById('tot-utilities').textContent = formatEuro(totalUtilitiesMonthly);
+    const totFixedEl = document.getElementById('tot-fixed');
+    if (totFixedEl) totFixedEl.textContent = formatEuro(fixedTotalMonthly);
 
     // Grafico Donut SVG (Casa vs Utenze vs Extra/Cuscinetto)
     updateDonutChart(rentMonthly, totalUtilitiesMonthly, Math.max(0, surplus));
@@ -401,7 +414,12 @@ function calculateLiveReport(referenceDateString = null, skipAutoSave = false) {
         <tr>
             <td><strong>${escapeHtml(rentName)}</strong> <small>(${escapeHtml(freqHintRent)})</small></td>
             <td>${formatEuro(rentMonthly)}</td>
-            <td class="tabular"><small>${escapeHtml(n1)}: ${formatEuro(rent1)} · ${escapeHtml(n2)}: ${formatEuro(rent2)}</small></td>
+            <td class="tabular">
+                <div class="quota-split-list">
+                    <span>· ${escapeHtml(n1)}: <strong>${formatEuro(rent1)}</strong></span>
+                    <span>· ${escapeHtml(n2)}: <strong>${formatEuro(rent2)}</strong></span>
+                </div>
+            </td>
             <td><span class="method-badge pro">Pro-quota (${p1PctStr}/${p2PctStr})</span></td>
         </tr>
     `;
@@ -428,10 +446,6 @@ function calculateLiveReport(referenceDateString = null, skipAutoSave = false) {
         });
     }
 
-    const vouchersDetail = vouchers2 > 0
-        ? `${formatEuro(totalVouchers)} (${escapeHtml(n1)} ${formatEuro(vouchers1, 0)} + ${escapeHtml(n2)} ${formatEuro(vouchers2, 0)})`
-        : `${formatEuro(totalVouchers)} (in Buoni)`;
-
     tableHtml += `
         <tr class="row-subtotal">
             <td style="text-align: right;">Totale Spese Comuni (50/50):</td>
@@ -439,11 +453,22 @@ function calculateLiveReport(referenceDateString = null, skipAutoSave = false) {
             <td class="tabular"><small>${formatEuro(utilHead)} a testa</small></td>
             <td></td>
         </tr>
+        <tr class="row-total-fixed">
+            <td style="text-align: right;">Totale Spese Fisse (Affitto + Comuni):</td>
+            <td>${formatEuro(fixedTotalMonthly)}</td>
+            <td class="tabular">
+                <div class="quota-split-list">
+                    <span>· ${escapeHtml(n1)}: <strong>${formatEuro(fixedHead1)}</strong></span>
+                    <span>· ${escapeHtml(n2)}: <strong>${formatEuro(fixedHead2)}</strong></span>
+                </div>
+            </td>
+            <td><span class="method-badge total">Uscite Fisse</span></td>
+        </tr>
         <tr>
-            <td>Spesa Supermercato &amp; Cuscinetto</td>
-            <td>${vouchersDetail} + Avanzo</td>
-            <td class="tabular"><small>~${formatEuro(totalGroceriesAvailable, 0)}/mese tot.</small></td>
-            <td><span class="method-badge">Buoni + Conto</span></td>
+            <td>Spesa Supermercato &amp; Varie</td>
+            <td>${formatEuro(Math.max(0, surplus))} conto + ${formatEuro(totalVouchers)} buoni</td>
+            <td class="tabular"><small>${formatEuro(totalGroceriesAvailable)}/mese utili</small></td>
+            <td><span class="method-badge">Conto + Buoni</span></td>
         </tr>
     `;
     document.getElementById('report-table-body').innerHTML = tableHtml;
@@ -473,12 +498,32 @@ function calculateLiveReport(referenceDateString = null, skipAutoSave = false) {
     if (mt) mt.textContent = formatEuro(finalTotal, 0);
 
     // ================================
-    // LOGICA & OPERATIVITÀ
+    // LOGICA & STATISTICHE & OPERATIVITÀ
     // ================================
-    document.getElementById('logic-rent').textContent = formatEuro(rentMonthly, 0);
+    document.getElementById('logic-rent').textContent = formatEuro(rentMonthly);
     document.getElementById('logic-perc').textContent = `${p1PctStr}% / ${p2PctStr}%`;
+    const logicUtilsTotal = document.getElementById('logic-utils-total');
+    if (logicUtilsTotal) logicUtilsTotal.textContent = formatEuro(totalUtilitiesMonthly);
     const logicUtilsHead = document.getElementById('logic-utils-head');
     if (logicUtilsHead) logicUtilsHead.textContent = formatEuro(utilHead);
+    const logicFixedTotal = document.getElementById('logic-fixed-total');
+    if (logicFixedTotal) logicFixedTotal.textContent = `${formatEuro(fixedTotalMonthly)}/mese`;
+
+    // Statistiche riquadro blu
+    const statFixed1 = document.getElementById('stat-fixed-1');
+    const statFixed2 = document.getElementById('stat-fixed-2');
+    const statRentShare = document.getElementById('stat-rent-share');
+    const statDailyFixed = document.getElementById('stat-daily-fixed');
+
+    if (statFixed1) statFixed1.innerHTML = `${formatEuro(fixedHead1)}<small>/mese</small>`;
+    if (statFixed2) statFixed2.innerHTML = `${formatEuro(fixedHead2)}<small>/mese</small>`;
+    if (statRentShare) {
+        const rentPctOfFixed = fixedTotalMonthly > 0 ? ((rentMonthly / fixedTotalMonthly) * 100).toFixed(1) : '0.0';
+        statRentShare.textContent = `${rentPctOfFixed}%`;
+    }
+    if (statDailyFixed) {
+        statDailyFixed.innerHTML = `${formatEuro(fixedTotalMonthly / 30)}<small>/gg</small>`;
+    }
 
     const bufferCard = document.getElementById('logic-card-buffer');
     const bufferText = document.getElementById('logic-buffer-text');
@@ -494,7 +539,12 @@ function calculateLiveReport(referenceDateString = null, skipAutoSave = false) {
             bufferIcon.classList.add('warning');
         }
         if (bufferText) {
-            bufferText.innerHTML = `Attenzione: con gli aggiustamenti attuali i versamenti totali risultano inferiori alle spese fisse di <strong>${formatEuro(Math.abs(surplus))}/mese</strong>. Valuta di aumentare il fondo extra o rivedere gli aggiustamenti.`;
+            bufferText.innerHTML = `
+                <div class="calc-step tabular"><span>Versamenti sul conto:</span><strong>${formatEuro(finalTotal)}</strong></div>
+                <div class="calc-step tabular"><span>Spese fisse (Affitto + Comuni):</span><strong>− ${formatEuro(fixedTotalMonthly)}</strong></div>
+                <div class="calc-step highlight tabular"><span>Disavanzo mensile sul conto:</span><strong>− ${formatEuro(Math.abs(surplus))}/mese</strong></div>
+                <p class="calc-subnote" style="margin-top:4px;">I versamenti attuali non coprono interamente le spese fisse: valuta di aumentare il fondo extra o rivedere gli aggiustamenti.</p>
+            `;
         }
     } else {
         if (bufferCard) {
@@ -506,7 +556,27 @@ function calculateLiveReport(referenceDateString = null, skipAutoSave = false) {
             bufferIcon.classList.add('green');
         }
         if (bufferText) {
-            bufferText.innerHTML = `Aggiungendo <span id="logic-extra-fund" class="tabular">${extraFund.toFixed(0)}€</span> a testa e unendo i <span id="logic-vouchers" class="tabular">${totalVouchers.toFixed(0)}€</span> di buoni, si ottengono <strong>~<span id="logic-total-groceries" class="tabular">${totalGroceriesAvailable.toFixed(0)}€</span>/mese</strong> extra. I versamenti generano un <strong>avanzo di ~<span id="logic-surplus" class="tabular">${surplus.toFixed(0)}€</span>/mese</strong> sul conto.`;
+            const extraFundTotal = extraFund * 2;
+            const roundingDiff = surplus - extraFundTotal;
+            let originNote = '';
+            if (extraFund > 0 && roundingDiff >= 0.005) {
+                originNote = `Include ${formatEuro(extraFund)}/testa di fondo extra (${formatEuro(extraFundTotal)}) + ${formatEuro(roundingDiff)} di arrotondamento.`;
+            } else if (extraFund > 0 && roundingDiff < -0.005) {
+                originNote = `Quota fondo ${formatEuro(extraFund)}/testa (${formatEuro(extraFundTotal)}), rettificata dagli aggiustamenti.`;
+            } else if (extraFund > 0) {
+                originNote = `Corrisponde esattamente ai ${formatEuro(extraFund)}/testa di fondo extra (${formatEuro(extraFundTotal)}).`;
+            } else {
+                originNote = `Derivante dall'arrotondamento delle quote e dagli eventuali aggiustamenti.`;
+            }
+
+            bufferText.innerHTML = `
+                <div class="calc-step tabular"><span>Versamenti sul conto:</span><strong>${formatEuro(finalTotal)}</strong></div>
+                <div class="calc-step tabular"><span>Spese fisse (Affitto + Comuni):</span><strong>− ${formatEuro(fixedTotalMonthly)}</strong></div>
+                <div class="calc-step highlight tabular"><span>Residuo netto sul conto:</span><strong>${formatEuro(surplus)}/mese</strong></div>
+                <div class="calc-subnote">${originNote}</div>
+                <div class="calc-step tabular"><span>Buoni pasto:</span><strong>+ ${formatEuro(totalVouchers)}</strong></div>
+                <div class="calc-step final-usable tabular"><span>Utile per spesa &amp; varie:</span><strong>${formatEuro(totalGroceriesAvailable)}/mese</strong></div>
+            `;
         }
     }
 
@@ -527,7 +597,7 @@ function calculateLiveReport(referenceDateString = null, skipAutoSave = false) {
     const nextMonth = baseDate.toLocaleString('it-IT', { month: 'long' });
     document.getElementById('ops-check-semestrale').textContent = nextMonth.charAt(0).toUpperCase() + nextMonth.slice(1) + ' ' + baseDate.getFullYear();
 
-    const resultObj = { final1, final2, finalTotal, utilitiesData };
+    const resultObj = { final1, final2, finalTotal, fixedTotalMonthly, surplus, totalGroceriesAvailable, utilitiesData };
 
     if (!skipAutoSave) {
         try {
@@ -561,6 +631,11 @@ function updateDonutChart(rent, utils, buffer) {
     const lblRent = document.getElementById('legend-rent-pct');
     const lblUtils = document.getElementById('legend-utils-pct');
     const lblBuffer = document.getElementById('legend-buffer-pct');
+    const centerTotal = document.getElementById('donut-center-total');
+
+    if (centerTotal) {
+        centerTotal.textContent = formatEuro(total, 0);
+    }
 
     if (!segRent || !segUtils || !segBuffer) return;
 
@@ -757,11 +832,13 @@ window.deleteHistoryItem = function(id) {
 // CONDIVISIONE TESTUALE & BACKUP JSON
 // ================================
 function copySummaryToClipboard() {
-    const cfg = getConfigObject();
+    const calc = calculateLiveReport(null, true);
+    const cfg = buildConfigSnapshot(calc);
     const n1 = cfg.name1 || 'Utente 1';
     const n2 = cfg.name2 || 'Utente 2';
     const p1 = document.getElementById('perc-1').textContent;
     const p2 = document.getElementById('perc-2').textContent;
+    const vouchersTotal = (parseFloat(cfg.vouchers) || 0) + (parseFloat(cfg.vouchers2) || 0);
 
     const lines = [
         `📊 Riepilogo Budget Condiviso (${new Date().toLocaleDateString('it-IT')})`,
@@ -771,9 +848,11 @@ function copySummaryToClipboard() {
         `• ${n2}: ${formatEuro(cfg.final2)}`,
         `🏦 Totale Conto Cointestato: ${formatEuro(cfg.finalTotal)}`,
         ``,
-        `📐 Ripartizione:`,
+        `📐 Spese Fisse & Residuo:`,
         `• ${cfg.rentName}: ${document.getElementById('tot-rent').textContent}/mese (${p1} / ${p2})`,
-        `• Spese Comuni (50/50): ${document.getElementById('tot-utilities').textContent}/mese`
+        `• Spese Comuni (50/50): ${document.getElementById('tot-utilities').textContent}/mese`,
+        `• Totale Spese Fisse: ${formatEuro(calc.fixedTotalMonthly)}/mese`,
+        `• Residuo netto sul conto: ${formatEuro(Math.max(0, calc.surplus))}/mese (+ ${formatEuro(vouchersTotal)} buoni = ${formatEuro(calc.totalGroceriesAvailable)}/mese utili per spesa e varie)`
     ];
     const text = lines.join(String.fromCharCode(10));
 
